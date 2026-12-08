@@ -1,0 +1,12 @@
+services:
+  web:
+    build: .
+    environment:
+      STUDENT_NAME: "Foul Rami"
+    # Host port 5050 instead of 5000: on macOS, port 5000 is used by AirPlay Receiver
+    ports:
+      - "5050:5000"
+    depends_on:
+      - redis
+  redis:
+    image: redis:7-alpine
